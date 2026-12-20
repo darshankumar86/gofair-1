@@ -1,0 +1,13 @@
+{
+  "name": "gofair-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "GoFair — Unified React Frontend + Serverpod/PostgreSQL Backend",
+  "scripts": {
+    "install:frontend": "npm --prefix frontend install",
+    "build:frontend": "npm --prefix frontend run build",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:serverpod": "serverpod start --directory gofair/gofair_server",
+    "analyze:serverpod": "dart analyze gofair/gofair_server"
+  }
+}

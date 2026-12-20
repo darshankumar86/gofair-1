@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: gofair-rideshare
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix backend install && npm --prefix frontend install && npm --prefix frontend run build
+    startCommand: node backend/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERVE_STATIC
+        value: "1"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: UPI_WEBHOOK_SECRET
+        generateValue: true
+      - key: GEOAPIFY_API_KEY
+        sync: false
+
